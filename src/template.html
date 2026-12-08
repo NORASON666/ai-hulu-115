@@ -193,7 +193,55 @@ ol.bul li::marker{font-weight:900;color:var(--blue)}
 #timesUp{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;background:rgba(229,72,77,.88);font:900 min(18vw,220px) 'Noto Sans TC';color:#fff;cursor:pointer;animation:flash .6s 5}
 #timesUp.open{display:flex}
 @keyframes flash{0%,100%{opacity:1}50%{opacity:.55}}
-@media print{#timerPanel,#timerBadge,#edgeGlow,#timesUp{display:none!important}#bar,#panel,#prog,.supbtn{display:none}}
+
+/* ===== 衝擊版：大字頁／碼錶挑戰／VS／進場動畫 ===== */
+.slide.t-punch,.slide.t-race{background:#0B1730;background-image:radial-gradient(ellipse at 20% 10%,rgba(90,169,230,.28),transparent 55%),radial-gradient(ellipse at 85% 90%,rgba(240,162,59,.22),transparent 55%)}
+.slide.t-punch::after,.slide.t-race::after,.slide.t-vs::after{display:none!important}
+.slide.t-punch .pno,.slide.t-race .pno{color:#5AA9E6}
+.punch,.race{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 60px}
+.pk{font:700 40px "LXGW WenKai TC",serif;color:var(--orange);letter-spacing:.12em;margin-bottom:30px}
+.ptext{margin:0;font-weight:900;font-size:112px;line-height:1.28;color:#fff;letter-spacing:.02em}
+.pl{display:block;opacity:0}
+.slide.on .pl{animation:punchIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.85s + .2s)}
+.ptext b{white-space:nowrap;color:#0B1730;background:var(--orange);padding:0 .12em;margin:0 .06em;border-radius:14px;font-size:.92em;vertical-align:.03em}
+.psub{margin-top:50px;font:700 50px "LXGW WenKai TC",serif;color:#A9C8EA;opacity:0}
+.slide.on .psub{animation:punchIn .7s both;animation-delay:calc(var(--i)*.85s + .5s)}
+@keyframes punchIn{from{opacity:0;transform:translateY(60px) scale(.96);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.race{align-items:center;text-align:center}
+.rtitle{margin:0;font-weight:900;font-size:92px;color:#fff;line-height:1.2}
+.rclock{margin:50px 0 30px;font:900 300px/1 "Noto Sans TC";font-variant-numeric:tabular-nums;color:#fff;cursor:pointer;padding:10px 60px;border-radius:40px;border:6px solid rgba(255,255,255,.18);outline:none}
+.rclock.run{color:var(--orange);border-color:var(--orange);box-shadow:0 0 80px rgba(240,162,59,.45);animation:beat 1s infinite}
+.rclock.done{color:#7EE2A8;border-color:#7EE2A8}
+@keyframes beat{50%{box-shadow:0 0 140px rgba(240,162,59,.75)}}
+.rhint{font-size:40px;color:#A9C8EA;font-weight:700}
+.rlast{margin-top:24px;font:900 56px "Noto Sans TC";color:#7EE2A8;min-height:70px}
+.vs{flex:1;display:grid;grid-template-columns:1fr 150px 1fr;align-items:stretch;gap:0;min-height:0}
+.vs>div:not(.vs-mid){border-radius:30px;padding:40px 50px}
+.vs-a{background:#EEF1F5;border:3px dashed #9AA6B6;color:#5d6b80;filter:grayscale(1)}
+.vs-b{background:#fff;border:4px solid var(--navy);box-shadow:16px 18px 0 var(--orange)}
+.slide.on .vs-b{animation:vsIn .8s cubic-bezier(.2,.8,.2,1) .9s both}
+@keyframes vsIn{from{opacity:0;transform:translateX(120px) rotate(2deg)}to{opacity:1;transform:none}}
+.vs-h{font-weight:900;font-size:72px;margin-bottom:30px}
+.vs-b .vs-h{color:var(--navy)}
+.vs ul{margin:0;padding-left:1.1em;font-size:54px;line-height:1.75}
+.vs-a li{text-decoration:line-through;text-decoration-color:rgba(181,70,46,.55);text-decoration-thickness:4px}
+.vs-mid{align-self:center;text-align:center;font:900 80px "Noto Sans TC";color:var(--orange)}
+.dv-num{position:absolute;right:-40px;top:-120px;font:900 680px/1 "Noto Sans TC";color:transparent;-webkit-text-stroke:6px rgba(59,130,196,.16);pointer-events:none}
+.slide.on .dv-title{animation:punchIn .8s both .1s}.slide.on .dv-sub{animation:punchIn .8s both .45s}
+.slide.on .dv-num{animation:numIn 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes numIn{from{opacity:0;transform:translateX(200px)}to{opacity:1;transform:none}}
+/* 一般頁：內容依序浮出 */
+.slide.on .inner>.kicker,.slide.on .inner>.title{animation:rise .55s both}
+.slide.on .inner>.title{animation-delay:.08s}
+.slide.on .card,.slide.on .steps li,.slide.on .bul li,.slide.on .tbl tbody tr{animation:rise .5s both}
+.slide.on .card:nth-child(2),.slide.on .steps li:nth-child(2),.slide.on .bul li:nth-child(2),.slide.on .tbl tbody tr:nth-child(2){animation-delay:.18s}
+.slide.on .card:nth-child(3),.slide.on .steps li:nth-child(3),.slide.on .bul li:nth-child(3),.slide.on .tbl tbody tr:nth-child(3){animation-delay:.32s}
+.slide.on .card:nth-child(4),.slide.on .steps li:nth-child(4),.slide.on .bul li:nth-child(4),.slide.on .tbl tbody tr:nth-child(4){animation-delay:.46s}
+.slide.on .card:nth-child(n+5),.slide.on .steps li:nth-child(n+5),.slide.on .bul li:nth-child(n+5),.slide.on .tbl tbody tr:nth-child(n+5){animation-delay:.6s}
+.slide.on .foot{animation:rise .5s both .7s}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on *{animation:none!important}.pl,.psub{opacity:1}}
+@media print{.pl,.psub{opacity:1!important}#timerPanel,#timerBadge,#edgeGlow,#timesUp{display:none!important}#bar,#panel,#prog,.supbtn{display:none}}
 </style>
 </head>
 <body>
@@ -280,6 +328,15 @@ badge.onclick=()=>tp.classList.toggle('open');
 up.onclick=()=>{up.classList.remove('open');badge.classList.remove('show');};
 bTimer.onclick=()=>tp.classList.toggle('open');
 tp.addEventListener('keydown',e=>e.stopPropagation());
+
+// ===== 現場碼錶挑戰（點碼錶或按 G：開始→停止→歸零） =====
+document.querySelectorAll('.rclock').forEach(c=>{let t0=0,iv=null,state=0;const last=c.parentNode.querySelector('.rlast');
+  const f=ms=>{const s=ms/1000,m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+(s%60).toFixed(1).padStart(4,'0');};
+  c.toggle=()=>{if(state===0){t0=Date.now();iv=setInterval(()=>c.textContent=f(Date.now()-t0),50);c.className='rclock run';state=1;try{beep(880,.15,.25,'triangle')}catch(e){}}
+    else if(state===1){clearInterval(iv);const ms=Date.now()-t0;c.textContent=f(ms);c.className='rclock done';last.textContent='🎉 一張照片 → 能玩的網頁：'+Math.round(ms/1000)+' 秒';state=2;try{finale()}catch(e){}}
+    else{c.textContent='00:00.0';c.className='rclock';last.textContent='';state=0;}};
+  c.onclick=e=>{e.stopPropagation();c.toggle();};});
+addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!e.target.closest('input,textarea')){const c=slides[cur].querySelector('.rclock');if(c)c.toggle();}});
 addEventListener('resize',fit);fit();
 const m=decodeURIComponent(location.hash).match(/^#p(.+)$/);const k0=m?slides.findIndex(s=>s.dataset.label===m[1]):0;show(k0<0?0:k0);
 </script>

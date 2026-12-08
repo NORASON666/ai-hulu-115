@@ -58,10 +58,25 @@ def render(d):
     if t == "closing":
         return f'''<div class="cover">{ill("cover_bg")}<div class="cover-text">
 <h1><mark>謝謝大家！</mark></h1><div class="hand">Try It Tomorrow</div>
-<div class="meta">問題與作品都丟在 LINE 群</div>
+<div class="meta">問題與作品都丟在 LINE 群｜簡報 norason666.github.io/ai-hulu-115</div>
 <div class="who"><span>周凡淇｜臺北市數位學習中心｜nora@hhups.tp.edu.tw</span></div></div></div>'''
+    if t == "punch":
+        ls = "".join(f'<span class="pl" style="--i:{i}">{e(x)}</span>' for i, x in enumerate(d["lines"]))
+        k = f'<div class="pk">{e(d["kicker"])}</div>' if d.get("kicker") else ""
+        sub = f'<div class="psub" style="--i:{len(d["lines"])}">{e(d["sub"])}</div>' if d.get("sub") else ""
+        return f'<div class="punch">{k}<h2 class="ptext">{ls}</h2>{sub}</div>'
+    if t == "race":
+        return f'''<div class="race"><div class="pk">{e(d["kicker"])}</div><h2 class="rtitle">{e(d["title"])}</h2>
+<div class="rclock" tabindex="0" title="點一下或按 G 開始／停止">00:00.0</div>
+<div class="rhint">{e(d["hint"])}</div><div class="rlast"></div></div>'''
+    if t == "vs":
+        a, b = d["before"], d["after"]
+        la = "".join(f"<li>{e(x)}</li>" for x in a[1]); lb = "".join(f"<li>{e(x)}</li>" for x in b[1])
+        return f'''{head(d)}<div class="vs"><div class="vs-a"><div class="vs-h">{e(a[0])}</div><ul>{la}</ul></div>
+<div class="vs-mid">VS</div><div class="vs-b"><div class="vs-h">{e(b[0])}</div><ul>{lb}</ul></div></div>{foot(d)}'''
     if t == "divider":
-        return f'''<div class="divider"><div class="dv-text"><div class="kicker big">{e(d["kicker"])}</div>
+        num = re.match(r"\d+", d["kicker"]); num = num.group(0) if num else ""
+        return f'''<div class="dv-num">{num}</div><div class="divider"><div class="dv-text"><div class="kicker big">{e(d["kicker"])}</div>
 <h2 class="dv-title">{e(d["title"])}</h2><div class="dv-sub">{e(d["sub"])}</div></div>
 <div class="dv-ill">{ill(d["ill"])}</div></div>'''
     if t == "bullets":
