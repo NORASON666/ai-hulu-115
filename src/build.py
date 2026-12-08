@@ -178,8 +178,9 @@ def sup_html(n):
 
 CUR_SUP = []
 slides, side = [], []
-main, spare = 0, 0
+main, spare, sec = 0, 0, 0
 for d in S:
+    if d["t"] == "divider": sec += 1
     # 主體頁編 1、2、3…；備用段（spare=True）編「備1、備2…」
     if d.get("spare"):
         spare += 1; label = f"備{spare}"
@@ -190,7 +191,7 @@ for d in S:
     CUR_SUP = d.get("sup", [])
     sh, cnt = sup_html(label)
     badge = f'<button class="supbtn" title="補充資料（S）">📎 補充（{cnt} 則）</button>' if cnt else ""
-    slides.append(f'<section class="slide t-{d["t"]}" id="p{label}" data-label="{label}"><div class="inner">{body}</div>{badge}<div class="pno">{label}</div></section>')
+    slides.append(f'<section class="slide t-{d["t"]}" id="p{label}" data-label="{label}" data-sec="{sec}"><div class="inner">{body}</div>{badge}<div class="pno">{label}</div></section>')
     side.append({"n": label, "notes": note, "sup": sh})
 
 tpl = open(os.path.join(BASE, "template.html")).read()

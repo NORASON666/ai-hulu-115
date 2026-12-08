@@ -7,7 +7,7 @@
 <meta name="description" content="葫蘆國小教師 AI 研習「AI 應用於教學與行政」（2026-12-09）簡報：LINE＋Canvas 跨領域發想、Canvas 互動網頁、Gemini skill、Google Workspace 串接與行事曆、口述備課、手寫單據轉表格、Gemini 工具箱。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=LXGW+WenKai+TC:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#1E3A6E; --ink:#22314d; --blue:#3B82C4; --sky:#5AA9E6; --pale:#DCEEFB; --paper:#FBFDFF;
@@ -16,15 +16,15 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#E9EFF6;color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif}
 #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#deck{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none}
-.slide{position:absolute;inset:0;background:var(--paper);display:none;overflow:hidden;
-  background-image:radial-gradient(circle at 1px 1px,#e3ecf6 1px,transparent 0);background-size:28px 28px}
+#deck{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none;background:var(--paper);background-image:radial-gradient(circle at 1px 1px,#e3ecf6 1px,transparent 0);background-size:28px 28px}
+#gl{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:0;pointer-events:none;opacity:0}
+.slide{position:absolute;inset:0;background:transparent;display:none;overflow:hidden}
 .slide.on{display:block}
 .slide:not(.t-cover):not(.t-closing):not(.t-divider)::after{content:"";position:absolute;right:60px;top:36px;width:360px;height:160px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='160'><path d='M10 140 C 90 150 120 60 200 90 S 280 40 300 40' fill='none' stroke='%235AA9E6' stroke-width='3' stroke-dasharray='8 9'/><path d='M300 40 l52 -24 -18 50 -12 -16 z' fill='white' stroke='%231E3A6E' stroke-width='3' stroke-linejoin='round'/></svg>") no-repeat;opacity:.7;pointer-events:none}
 .slide::before{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(90deg,var(--sky),var(--pale) 60%,var(--orange))}
 .inner{position:absolute;inset:70px 120px 70px 120px;display:flex;flex-direction:column}
-.pno{position:absolute;right:40px;bottom:30px;font:600 30px Caveat,cursive;color:var(--blue)}
-.kicker{font:700 30px "LXGW WenKai TC",serif;color:var(--blue);letter-spacing:.06em;margin-bottom:6px}
+.pno{position:absolute;right:40px;bottom:30px;font:600 30px "Noto Sans TC",sans-serif;color:var(--blue)}
+.kicker{font:700 30px "Noto Sans TC",sans-serif;color:var(--blue);letter-spacing:.06em;margin-bottom:6px}
 .kicker::before{content:"✎ ";color:var(--orange)}
 .kicker.big{font-size:44px}
 .title{margin:0 0 40px;font-weight:900;font-size:76px;color:var(--navy);line-height:1.15}
@@ -38,18 +38,18 @@ mark{background:linear-gradient(transparent 55%,var(--pale) 55%);color:inherit}
 .cover{position:absolute;inset:-70px -120px;display:flex;align-items:center;justify-content:center}
 .cover .ill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover-text{position:relative;text-align:center;background:rgba(251,253,255,.82);padding:40px 70px;border-radius:40px;box-shadow:0 0 60px 30px rgba(251,253,255,.85)}
-.cover .org{font:700 34px "LXGW WenKai TC",serif;color:var(--blue)}
+.cover .org{font:700 34px "Noto Sans TC",sans-serif;color:var(--blue)}
 .cover h1{font-weight:900;font-size:112px;line-height:1.15;color:var(--navy);margin:18px 0}
 .cover h1 mark{border-bottom:8px solid var(--orange)}
 .cover .meta{font-size:40px;font-weight:700;color:var(--ink)}
 .cover .who{margin-top:26px;display:flex;gap:40px;justify-content:center;font-size:36px}
-.cover .who b{font:700 46px "LXGW WenKai TC",serif;color:#B5462E}
-.cover .hand{font:600 80px Caveat,cursive;color:var(--blue)}
+.cover .who b{font:700 46px "Noto Sans TC",sans-serif;color:#B5462E}
+.cover .hand{font:600 80px "Noto Sans TC",sans-serif;color:var(--blue)}
 /* 章節頁 */
 .divider{display:flex;align-items:center;height:100%;gap:60px}
 .dv-text{flex:1}
 .dv-title{font-weight:900;font-size:130px;color:var(--navy);margin:10px 0;line-height:1.1}
-.dv-sub{font:700 60px "LXGW WenKai TC",serif;color:var(--ink);border-bottom:8px solid var(--orange);display:inline-block;padding-bottom:6px}
+.dv-sub{font:700 60px "Noto Sans TC",sans-serif;color:var(--ink);border-bottom:8px solid var(--orange);display:inline-block;padding-bottom:6px}
 .dv-ill{width:760px;height:760px;flex:none}
 .dv-ill .ill{width:100%;height:100%;object-fit:contain}
 /* 條列 */
@@ -65,7 +65,7 @@ ol.bul li::marker{font-weight:900;color:var(--blue)}
   border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:8px 10px 0 var(--pale)}
 .card h3{margin:0 0 14px;font-size:44px;font-weight:900;color:var(--navy)}
 .card p{margin:0;font-size:36px;line-height:1.5}
-.card .note{margin-top:18px;font:700 30px "LXGW WenKai TC",serif;color:#B5462E}
+.card .note{margin-top:18px;font:700 30px "Noto Sans TC",sans-serif;color:#B5462E}
 .card .num{width:64px;height:64px;border-radius:50%;background:var(--orange);color:#fff;font:900 38px/64px "Noto Sans TC";text-align:center;margin-bottom:14px}
 .arrows .card:not(:last-child)::after{content:"➜";position:absolute;right:-36px;top:46%;font-size:40px;color:var(--orange)}
 .rd1{background:#F1F8FE}
@@ -113,7 +113,7 @@ ol.bul li::marker{font-weight:900;color:var(--blue)}
 .illus{flex:1;min-height:0;display:flex;justify-content:center}
 .illus .ill{height:100%;max-width:100%;object-fit:contain;border-radius:24px}
 .ill.missing{display:flex;align-items:center;justify-content:center;border:4px dashed var(--line);color:var(--muted);font-size:40px;width:70%;border-radius:30px}
-.quote{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;margin:0;font:700 72px/1.55 "LXGW WenKai TC",serif;color:var(--navy)}
+.quote{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;margin:0;font:700 72px/1.55 "Noto Sans TC",sans-serif;color:var(--navy)}
 .quote.q2{flex:none;font-size:64px;margin:20px 0 40px}
 .rel{margin-top:26px;display:flex;align-items:center;gap:22px;font:900 44px 'Noto Sans TC';color:var(--navy)}.rel .tag{flex:none;font:700 28px 'Noto Sans TC';color:#fff;background:var(--sky);border-radius:30px;padding:8px 22px}
 .aiday{display:flex;gap:60px;align-items:center;flex:1}
@@ -195,26 +195,27 @@ ol.bul li::marker{font-weight:900;color:var(--blue)}
 @keyframes flash{0%,100%{opacity:1}50%{opacity:.55}}
 
 /* ===== 衝擊版：大字頁／碼錶挑戰／VS／進場動畫 ===== */
-.slide.t-punch,.slide.t-race{background:#0B1730;background-image:radial-gradient(ellipse at 20% 10%,rgba(90,169,230,.28),transparent 55%),radial-gradient(ellipse at 85% 90%,rgba(240,162,59,.22),transparent 55%)}
+.slide.t-punch,.slide.t-race{background:linear-gradient(90deg,rgba(251,253,255,.92) 0%,rgba(251,253,255,.55) 48%,rgba(251,253,255,0) 70%)}
+.slide.t-race{background:radial-gradient(ellipse at 50% 55%,rgba(251,253,255,.25),rgba(251,253,255,.75) 70%)}
 .slide.t-punch::after,.slide.t-race::after,.slide.t-vs::after{display:none!important}
-.slide.t-punch .pno,.slide.t-race .pno{color:#5AA9E6}
+
 .punch,.race{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 60px}
-.pk{font:700 40px "LXGW WenKai TC",serif;color:var(--orange);letter-spacing:.12em;margin-bottom:30px}
-.ptext{margin:0;font-weight:900;font-size:112px;line-height:1.28;color:#fff;letter-spacing:.02em}
+.pk{font:900 40px "Noto Sans TC",sans-serif;color:#C77A14;letter-spacing:.12em;margin-bottom:30px}
+.ptext{margin:0;font-weight:900;font-size:120px;line-height:1.28;color:var(--navy);letter-spacing:.02em}
 .pl{display:block;opacity:0}
 .slide.on .pl{animation:punchIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.85s + .2s)}
-.ptext b{white-space:nowrap;color:#0B1730;background:var(--orange);padding:0 .12em;margin:0 .06em;border-radius:14px;font-size:.92em;vertical-align:.03em}
-.psub{margin-top:50px;font:700 50px "LXGW WenKai TC",serif;color:#A9C8EA;opacity:0}
+.ptext b{white-space:nowrap;background:linear-gradient(95deg,#3B82C4 0%,#7C5CD6 50%,#F0A23B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.12em;filter:drop-shadow(0 8px 18px rgba(124,92,214,.25))}
+.psub{margin-top:50px;font:700 50px "Noto Sans TC",sans-serif;color:var(--muted);opacity:0}
 .slide.on .psub{animation:punchIn .7s both;animation-delay:calc(var(--i)*.85s + .5s)}
 @keyframes punchIn{from{opacity:0;transform:translateY(60px) scale(.96);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
 .race{align-items:center;text-align:center}
-.rtitle{margin:0;font-weight:900;font-size:92px;color:#fff;line-height:1.2}
-.rclock{margin:50px 0 30px;font:900 300px/1 "Noto Sans TC";font-variant-numeric:tabular-nums;color:#fff;cursor:pointer;padding:10px 60px;border-radius:40px;border:6px solid rgba(255,255,255,.18);outline:none}
+.rtitle{margin:0;font-weight:900;font-size:92px;color:var(--navy);line-height:1.2}
+.rclock{margin:50px 0 30px;font:900 300px/1 "Noto Sans TC";font-variant-numeric:tabular-nums;color:var(--navy);cursor:pointer;padding:10px 60px;border-radius:40px;border:6px solid rgba(30,58,110,.18);background:rgba(255,255,255,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 30px 80px rgba(30,58,110,.18);outline:none}
 .rclock.run{color:var(--orange);border-color:var(--orange);box-shadow:0 0 80px rgba(240,162,59,.45);animation:beat 1s infinite}
-.rclock.done{color:#7EE2A8;border-color:#7EE2A8}
+.rclock.done{color:#1F9D63;border-color:#1F9D63}
 @keyframes beat{50%{box-shadow:0 0 140px rgba(240,162,59,.75)}}
-.rhint{font-size:40px;color:#A9C8EA;font-weight:700}
-.rlast{margin-top:24px;font:900 56px "Noto Sans TC";color:#7EE2A8;min-height:70px}
+.rhint{font-size:40px;color:var(--muted);font-weight:700}
+.rlast{margin-top:24px;font:900 56px "Noto Sans TC";color:#1F9D63;min-height:70px}
 .vs{flex:1;display:grid;grid-template-columns:1fr 150px 1fr;align-items:stretch;gap:0;min-height:0}
 .vs>div:not(.vs-mid){border-radius:30px;padding:40px 50px}
 .vs-a{background:#EEF1F5;border:3px dashed #9AA6B6;color:#5d6b80;filter:grayscale(1)}
@@ -247,6 +248,7 @@ ol.bul li::marker{font-weight:900;color:var(--blue)}
 <body>
 <div id="prog"></div>
 <div id="stage"><div id="deck">
+<canvas id="gl"></canvas>
 <!--SLIDES-->
 </div></div>
 <aside id="panel" aria-label="補充資料與講稿"><header>
@@ -266,14 +268,16 @@ ol.bul li::marker{font-weight:900;color:var(--blue)}
 <div id="edgeGlow"></div>
 <div id="timesUp">時間到！</div>
 <nav id="bar"><button id="bPrev">◀</button><button id="bTimer">⏱ 計時 T</button><button id="bGrid">總覽 O</button><button id="bSup">補充 S</button><button id="bNotes">講稿 N</button><button id="bFull">全螢幕 F</button><button id="bNext">▶</button></nav>
+<script src="assets/three.min.js"></script>
+<script src="scene.js"></script>
 <script>
 const SIDE=/*SIDE*/[];
 const slides=[...document.querySelectorAll('.slide')];
 let cur=0, tab='sup';
 const panel=document.getElementById('panel'), pbody=document.getElementById('pbody');
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('deck').style.transform=`scale(${s})`;}
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('deck').style.transform=`scale(${s})`;window.deckScale=s;window.World&&World.resize();}
 function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
-  history.replaceState(null,'','#p'+slides[cur].dataset.label);document.getElementById('prog').style.width=((cur+1)/slides.length*100)+'%';renderPanel();}
+  history.replaceState(null,'','#p'+slides[cur].dataset.label);const sl=slides[cur],ty=(sl.className.match(/t-(\w+)/)||[])[1];window.World&&World.go({t:['cover','closing','punch','race','divider','qrpage','vs'].includes(ty)?ty:'content',idx:cur,sec:+sl.dataset.sec});document.getElementById('prog').style.width=((cur+1)/slides.length*100)+'%';renderPanel();}
 function renderPanel(){const d=SIDE[cur];setTimeout(bindCopy,0);
   document.querySelectorAll('#panel header [data-tab]').forEach(b=>b.classList.toggle('act',b.dataset.tab===tab));
   if(tab==='sup') pbody.innerHTML=d.sup||'<p class="empty">這頁沒有補充資料。</p>';
@@ -332,9 +336,9 @@ tp.addEventListener('keydown',e=>e.stopPropagation());
 // ===== 現場碼錶挑戰（點碼錶或按 G：開始→停止→歸零） =====
 document.querySelectorAll('.rclock').forEach(c=>{let t0=0,iv=null,state=0;const last=c.parentNode.querySelector('.rlast');
   const f=ms=>{const s=ms/1000,m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+(s%60).toFixed(1).padStart(4,'0');};
-  c.toggle=()=>{if(state===0){t0=Date.now();iv=setInterval(()=>c.textContent=f(Date.now()-t0),50);c.className='rclock run';state=1;try{beep(880,.15,.25,'triangle')}catch(e){}}
-    else if(state===1){clearInterval(iv);const ms=Date.now()-t0;c.textContent=f(ms);c.className='rclock done';last.textContent='🎉 一張照片 → 能玩的網頁：'+Math.round(ms/1000)+' 秒';state=2;try{finale()}catch(e){}}
-    else{c.textContent='00:00.0';c.className='rclock';last.textContent='';state=0;}};
+  c.toggle=()=>{if(state===0){t0=Date.now();iv=setInterval(()=>c.textContent=f(Date.now()-t0),50);c.className='rclock run';state=1;window.World&&World.spin(true);try{beep(880,.15,.25,'triangle')}catch(e){}}
+    else if(state===1){clearInterval(iv);const ms=Date.now()-t0;c.textContent=f(ms);c.className='rclock done';window.World&&(World.spin(false),World.burst());last.textContent='🎉 一張照片 → 能玩的網頁：'+Math.round(ms/1000)+' 秒';state=2;try{finale()}catch(e){}}
+    else{c.textContent='00:00.0';c.className='rclock';window.World&&World.spin(false);last.textContent='';state=0;}};
   c.onclick=e=>{e.stopPropagation();c.toggle();};});
 addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!e.target.closest('input,textarea')){const c=slides[cur].querySelector('.rclock');if(c)c.toggle();}});
 addEventListener('resize',fit);fit();
