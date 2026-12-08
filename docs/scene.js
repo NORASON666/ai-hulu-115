@@ -67,7 +67,7 @@ const VIEW={
  punch:{d:14,el:.18,shift:[.3,.02],op:1,sz:1.2},
  race:{d:17,el:.1,shift:[0,.04],op:.75,sz:1.35},
  divider:{d:20,el:.25,shift:[-.3,-.3],op:.85,sz:.9},
- qrpage:{d:22,el:.3,shift:[.36,-.2],op:.6,sz:.8},
+ qrpage:{d:24,el:.3,shift:[.38,-.36],op:.35,sz:.7},
  vs:{d:22,el:.2,shift:[0,.42],op:.5,sz:.75},
  content:{d:26,el:.3,shift:[.38,-.34],op:.6,sz:.8}};
 let tgt=Object.assign({},VIEW.cover,{ang:0,col:C(SEC[0])}),cur={d:40,el:.6,shift:[0,0],op:0,sz:.3,ang:-1.2},spinT=0,spinK=0;

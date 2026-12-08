@@ -58,7 +58,7 @@ def render(d):
     if t == "closing":
         return f'''<div class="cover">{ill("cover_bg")}<div class="cover-text">
 <h1><mark>謝謝大家！</mark></h1><div class="hand">Try It Tomorrow</div>
-<div class="meta">問題與作品都丟在 LINE 群｜簡報 norason666.github.io/ai-hulu-115</div>
+<div class="meta">問題與作品都丟在 LINE 群｜研習資料 is.gd/hulu1209<br>簡報 norason666.github.io/ai-hulu-115</div>
 <div class="who"><span>周凡淇｜臺北市數位學習中心｜nora@hhups.tp.edu.tw</span></div></div></div>'''
     if t == "punch":
         ls = "".join(f'<span class="pl" style="--i:{i}">{e(x)}</span>' for i, x in enumerate(d["lines"]))
