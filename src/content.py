@@ -165,6 +165,11 @@ S = [
       "●2023親子天下企業特別獎",
       "●112年教育部推動數位學習績優徵選PBL優良教案優等"],
       notes="【講稿】先簡單介紹自己。"),
+ dict(t="qrpage", kicker="先報到", title="簽到 QR Code 與線上課程連結", img="signin_qr_1209.png", lines=[
+      "現場老師：掃 QR Code 完成報到",
+      "線上參加：Google Meet\n**meet.google.com/bdt-dzwg-vcm**"],
+      link="https://meet.google.com/bdt-dzwg-vcm",
+      notes="【講稿】開始前請大家先掃 QR Code 簽到。線上參加的老師從 Google Meet 進來，網址 meet.google.com/bdt-dzwg-vcm。"),
  dict(t="qrpage", kicker="先加入", title="今天的 LINE 群組與雲端硬碟", img="line_group_qr_1209.jpg", lines=[
       "掃 QR Code 加入研習 LINE 群",
       "等一下的發想、作品連結、提示詞範本都丟這裡",
@@ -199,7 +204,7 @@ S = [
       link="https://www.youtube.com/watch?v=vAYzP_-3Nxc",
       notes="【講稿】先看一段影片：臺南西門實驗小學的 PBL 跨域課程。看完接著發想：一個主題可以怎麼串起不同領域？\n（嵌入播不了就點下方連結）"),
  dict(t="bullets", kicker="發想｜5 分鐘", title="跨領域教學發想：在 LINE 群丟點子", items=[
-      "還沒加入 LINE 群的，回第 7 頁掃 QR Code（按 O 總覽）",
+      "還沒加入 LINE 群的，回第 8 頁掃 QR Code（按 O 總覽）",
       "**一則一個點子，越短越好**",
       "想一想：這個題目可以和哪些領域、哪些單元連起來？",
       "先求多、不批評；看到好點子按讚或接著補"],
